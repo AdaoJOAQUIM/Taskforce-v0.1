@@ -1,0 +1,62 @@
+# Default model download configuration
+# Run: python scripts/download_models.py --config models/configs/default_models.yaml
+
+defaults:
+  weights_dir: "models/weights"
+  verify_sha256: true
+
+# Minimal CPU set (< 8GB RAM total)
+minimal:
+  - name: tinyllama-1.1b-q4
+    url: "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf"
+    filename: "tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf"
+    size_gb: 0.7
+
+  - name: all-minilm-l6
+    hf_id: "sentence-transformers/all-MiniLM-L6-v2"
+    type: transformers
+    size_gb: 0.09
+
+# Standard CPU set (16GB RAM recommended)
+standard:
+  - name: phi3-mini-q4
+    url: "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct-gguf/resolve/main/Phi-3-mini-4k-instruct-q4.gguf"
+    filename: "Phi-3-mini-4k-instruct-q4.gguf"
+    size_gb: 2.2
+
+  - name: mistral-7b-q4
+    url: "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/mistral-7b-instruct-v0.2.Q4_K_M.gguf"
+    filename: "mistral-7b-instruct-v0.2.Q4_K_M.gguf"
+    size_gb: 4.4
+
+  - name: bge-small-en
+    hf_id: "BAAI/bge-small-en-v1.5"
+    type: transformers
+    size_gb: 0.13
+
+  - name: deepseek-coder-6.7b-q4
+    url: "https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/resolve/main/deepseek-coder-6.7b-instruct.Q4_K_M.gguf"
+    filename: "deepseek-coder-6.7b-instruct.Q4_K_M.gguf"
+    size_gb: 4.1
+
+# Full CPU set (32GB RAM recommended)
+full:
+  - name: llama3.1-8b-q4
+    url: "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+    filename: "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+    size_gb: 4.7
+
+  - name: gemma2-9b-q4
+    url: "https://huggingface.co/bartowski/gemma-2-9b-it-GGUF/resolve/main/gemma-2-9b-it-Q4_K_M.gguf"
+    filename: "gemma-2-9b-it-Q4_K_M.gguf"
+    size_gb: 5.5
+
+  - name: whisper-tiny
+    hf_id: "openai/whisper-tiny"
+    type: transformers
+    size_gb: 0.075
+
+  - name: bge-large-en
+    hf_id: "BAAI/bge-large-en-v1.5"
+    type: transformers
+    size_gb: 1.3

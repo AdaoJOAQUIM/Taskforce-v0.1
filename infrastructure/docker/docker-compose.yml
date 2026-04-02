@@ -1,0 +1,152 @@
+version: "3.9"
+
+# ─── Taskforce CPU-Optimized Stack ─────────────────────────────────────────────
+# All services are CPU-only. No GPU required.
+
+x-cpu-limits: &cpu-limits
+  cpus: "4.0"
+  memory: 8g
+
+x-common-env: &common-env
+  OMP_NUM_THREADS: "4"
+  MKL_NUM_THREADS: "4"
+  TOKENIZERS_PARALLELISM: "false"
+  LOG_LEVEL: "INFO"
+
+services:
+
+  # ── Core Orchestration ──────────────────────────────────────────────────────
+  godmod:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.godmod
+    image: taskforce/godmod:latest
+    container_name: taskforce-godmod
+    ports:
+      - "8000:8000"
+    environment:
+      <<: *common-env
+      GODMOD_MAX_AGENTS: "16"
+      GODMOD_CONSENSUS_THRESHOLD: "0.7"
+      REDIS_URL: "redis://redis:6379"
+      CHROMA_URL: "http://chromadb:8001"
+    volumes:
+      - model-weights:/app/models/weights
+      - ./../../agents:/app/agents:ro
+    depends_on:
+      - redis
+      - chromadb
+    deploy:
+      resources:
+        limits: *cpu-limits
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Memory & Vector DB ──────────────────────────────────────────────────────
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: taskforce-chromadb
+    ports:
+      - "8001:8001"
+    volumes:
+      - chroma-data:/chroma/chroma
+    environment:
+      ANONYMIZED_TELEMETRY: "false"
+      CHROMA_SERVER_HOST: "0.0.0.0"
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4g
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: taskforce-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2g
+    restart: unless-stopped
+
+  # ── Meta-Explorer (Self-Improvement) ────────────────────────────────────────
+  meta-explorer:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.base
+    container_name: taskforce-meta-explorer
+    command: python -m agents.meta_explorer.main --daemon
+    environment:
+      <<: *common-env
+      GODMOD_URL: "http://godmod:8000"
+      REDIS_URL: "redis://redis:6379"
+    volumes:
+      - model-weights:/app/models/weights
+      - ./../../agents:/app/agents:ro
+      - meta-explorer-state:/app/state
+    depends_on:
+      - godmod
+      - redis
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4g
+    restart: unless-stopped
+
+  # ── Monitoring ──────────────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: taskforce-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./../../monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=7d"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1g
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: taskforce-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "taskforce"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./../../monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./../../monitoring/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  model-weights:
+  chroma-data:
+  redis-data:
+  meta-explorer-state:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  default:
+    name: taskforce-network

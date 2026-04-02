@@ -1,0 +1,27 @@
+# ─── Training Pipeline Image ──────────────────────────────────────────────────
+FROM taskforce-base:latest
+
+LABEL description="Taskforce Training — QLoRA + DeepSpeed CPU + Distillation"
+
+# Additional training deps
+RUN pip install --no-cache-dir \
+    peft>=0.11.0 \
+    bitsandbytes>=0.43.0 \
+    deepspeed>=0.14.0 \
+    lightning>=2.2.0 \
+    accelerate>=0.30.0 \
+    evaluate>=0.4.0 \
+    wandb>=0.17.0 \
+    datasets>=2.19.0
+
+# Intel Extension for PyTorch (optional, enhances CPU perf significantly)
+RUN pip install intel-extension-for-pytorch>=2.2.0 2>/dev/null || \
+    echo "IPEX not available for this platform, skipping."
+
+COPY training/ training/
+COPY models/ models/
+
+ENV DEEPSPEED_LOG_LEVEL=INFO
+ENV CPU_CORES_FOR_TRAINING=0
+
+CMD ["python", "training/deepspeed_cpu/train_ds.py"]

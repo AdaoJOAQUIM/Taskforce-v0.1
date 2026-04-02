@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: godmod
+  namespace: taskforce
+  labels:
+    app: godmod
+    component: orchestrator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: godmod
+  template:
+    metadata:
+      labels:
+        app: godmod
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      # CPU affinity for NUMA-aware placement
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: cpu-optimized
+                    operator: In
+                    values: ["true"]
+      containers:
+        - name: godmod
+          image: taskforce/godmod:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+              name: http
+          env:
+            - name: OMP_NUM_THREADS
+              value: "4"
+            - name: MKL_NUM_THREADS
+              value: "4"
+            - name: GODMOD_MAX_AGENTS
+              value: "16"
+            - name: REDIS_URL
+              value: "redis://redis-service:6379"
+            - name: CHROMA_URL
+              value: "http://chromadb-service:8001"
+          resources:
+            requests:
+              cpu: "2"
+              memory: "4Gi"
+            limits:
+              cpu: "8"
+              memory: "16Gi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 60
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          volumeMounts:
+            - name: model-weights
+              mountPath: /app/models/weights
+      volumes:
+        - name: model-weights
+          persistentVolumeClaim:
+            claimName: model-weights-pvc
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: godmod-service
+  namespace: taskforce
+spec:
+  selector:
+    app: godmod
+  ports:
+    - port: 8000
+      targetPort: 8000
+      name: http
+  type: ClusterIP

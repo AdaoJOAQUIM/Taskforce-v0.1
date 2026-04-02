@@ -1,0 +1,64 @@
+# ─── Taskforce Base CPU Image ─────────────────────────────────────────────────
+# Optimized for CPU-only inference with Intel MKL and ONNX Runtime
+FROM python:3.11-slim-bookworm
+
+LABEL maintainer="taskforce-team"
+LABEL description="Taskforce CPU-Optimized AI Stack — Base Image"
+
+# System packages for CPU-optimized ML
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    git \
+    curl \
+    wget \
+    libgomp1 \
+    libomp-dev \
+    libopenblas-dev \
+    liblapack-dev \
+    libssl-dev \
+    libffi-dev \
+    numactl \
+    libnuma-dev \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Intel MKL for maximum CPU performance
+RUN pip install --no-cache-dir mkl mkl-include 2>/dev/null || true
+
+# Environment: maximize CPU threading
+ENV OMP_NUM_THREADS=0
+ENV MKL_NUM_THREADS=0
+ENV OPENBLAS_NUM_THREADS=0
+ENV TOKENIZERS_PARALLELISM=false
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Base Python dependencies (no GPU)
+RUN pip install --no-cache-dir \
+    torch==2.2.2+cpu \
+    torchvision==0.17.2+cpu \
+    --extra-index-url https://download.pytorch.org/whl/cpu
+
+RUN pip install --no-cache-dir \
+    transformers>=4.40.0 \
+    onnxruntime>=1.18.0 \
+    llama-cpp-python>=0.2.77 \
+    sentence-transformers>=3.0.0 \
+    chromadb>=0.5.0 \
+    faiss-cpu>=1.8.0 \
+    langchain>=0.2.0 \
+    langgraph>=0.1.0 \
+    pydantic>=2.7.0 \
+    loguru>=0.7.0 \
+    prometheus-client>=0.20.0 \
+    rich>=13.7.0 \
+    httpx>=0.27.0
+
+COPY pyproject.toml .
+COPY taskforce/ taskforce/
+
+CMD ["python", "-m", "taskforce.cli"]

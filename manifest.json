@@ -1,0 +1,237 @@
+{
+  "project": "Taskforce-v0.1",
+  "version": "0.1.0",
+  "description": "CPU-Optimized Multi-Agent AI Stack — GodMod + ElderPinius + AutoGPT + OpenClaw + SuperAGI + 50+ Models",
+  "license": "Apache-2.0",
+  "cpu_only": true,
+
+  "diagram": "See docs/architecture.md for full ASCII + Mermaid diagrams",
+
+  "modules": [
+    {
+      "name": "GodMod Orchestrator",
+      "path": "agents/godmod/orchestrator.py",
+      "description": "Top-level multi-agent orchestrator with task decomposition, parallel dispatch, and LangGraph-compatible state machine",
+      "novelty": "combinaison inédite",
+      "cpu_optimized": true,
+      "components": ["LangGraph state machine", "dynamic CPU budgeting", "async parallel agents", "SuperAGI coordination"]
+    },
+    {
+      "name": "ElderPinius Validator",
+      "path": "agents/elder_pinius/validator.py",
+      "description": "Senior validation layer combining constitutional AI safety rules with distilled NLI verifier for CPU",
+      "novelty": "combinaison inédite",
+      "cpu_optimized": true,
+      "components": ["Constitutional AI rules", "DistilRoBERTa NLI", "Redis caching", "safety + quality filters"]
+    },
+    {
+      "name": "AutoGPT-CPU Agent",
+      "path": "agents/autogpt_cpu/agent.py",
+      "description": "ReAct loop autonomous agent using GGUF quantized models via llama.cpp on CPU",
+      "novelty": "existant adapté",
+      "cpu_optimized": true,
+      "components": ["ReAct pattern", "llama.cpp GGUF inference", "OpenClaw tools", "async execution"]
+    },
+    {
+      "name": "OpenClaw Action Executor",
+      "path": "agents/openclaw/agent.py",
+      "description": "Real-world action execution: web search, API calls, file ops, Python sandbox",
+      "novelty": "existant adapté",
+      "cpu_optimized": true,
+      "components": ["DuckDuckGo search", "httpx async client", "subprocess Python sandbox", "safe shell"]
+    },
+    {
+      "name": "SuperAGI-CPU Coordinator",
+      "path": "agents/superagi_cpu/coordinator.py",
+      "description": "Multi-agent coordinator with CPU budget management and dynamic tool registry",
+      "novelty": "combinaison inédite",
+      "cpu_optimized": true,
+      "components": ["CPU budget manager", "agent performance scoring", "shared tool registry", "async semaphore"]
+    },
+    {
+      "name": "Meta-Explorer Agent",
+      "path": "agents/meta_explorer/explorer.py",
+      "description": "Self-improvement agent that discovers, proposes, scores, and validates novel CPU-optimized architectures",
+      "novelty": "nouveauté proposée",
+      "cpu_optimized": true,
+      "components": ["architecture search", "CPU scoring", "human-in-the-loop validation", "idea persistence", "GitHub search"]
+    },
+    {
+      "name": "CPU Model Registry",
+      "path": "models/registry.py",
+      "description": "Central registry for 50+ CPU-optimized models with lazy loading: GGUF, ONNX, HuggingFace, OpenVINO",
+      "novelty": "combinaison inédite",
+      "cpu_optimized": true,
+      "model_count": 19,
+      "backends": ["llama.cpp/GGUF", "ONNX Runtime CPU", "HuggingFace Transformers CPU", "Intel OpenVINO"]
+    },
+    {
+      "name": "Async-GGUF-MoE",
+      "path": "models/moe/mixture_of_experts.py",
+      "description": "Async sparse Mixture of Experts where each expert is a separate GGUF model loaded lazily with LRU eviction",
+      "novelty": "nouveauté proposée",
+      "cpu_optimized": true,
+      "components": ["GGUF lazy loading", "LRU expert cache", "keyword router", "async concurrent inference"]
+    },
+    {
+      "name": "Quantization Pipeline",
+      "path": "models/quantization/quantize.py",
+      "description": "Multi-method quantization: GGUF Q4/Q8, ONNX INT8 dynamic/static, PyTorch dynamic, Optimum export",
+      "novelty": "existant",
+      "cpu_optimized": true
+    },
+    {
+      "name": "QLoRA CPU Training",
+      "path": "training/qlora/train.py",
+      "description": "Fine-tune LLMs on CPU using QLoRA with INT8 quantization, gradient checkpointing, and small batches",
+      "novelty": "existant",
+      "cpu_optimized": true
+    },
+    {
+      "name": "DeepSpeed CPU ZeRO",
+      "path": "training/deepspeed_cpu/train_ds.py",
+      "description": "Distributed CPU training with DeepSpeed ZeRO Stage 1/2, CPU Adam optimizer and optimizer offloading",
+      "novelty": "existant",
+      "cpu_optimized": true
+    },
+    {
+      "name": "Knowledge Distillation",
+      "path": "training/distillation/distill.py",
+      "description": "Teacher-student distillation with temperature scaling and KL divergence loss on CPU",
+      "novelty": "existant",
+      "cpu_optimized": true
+    },
+    {
+      "name": "CPU Self-Learning Loop",
+      "path": "training/pipelines/self_learning.py",
+      "description": "Automatic training data generation from successful agent task completions, quality filtering, and triggered QLoRA fine-tuning",
+      "novelty": "nouveauté proposée",
+      "cpu_optimized": true,
+      "components": ["quality scorer", "training buffer", "triggered fine-tune", "confidence filtering"]
+    },
+    {
+      "name": "Tiered Memory Manager",
+      "path": "memory/retrieval/manager.py",
+      "description": "Three-tier agent memory: short-term buffer → ChromaDB long-term → FAISS archive, with importance-based migration",
+      "novelty": "combinaison inédite",
+      "cpu_optimized": true
+    },
+    {
+      "name": "FAISS CPU Store",
+      "path": "memory/vectordb/faiss_store.py",
+      "description": "IVF-PQ indexed FAISS store for large-scale CPU similarity search (1M+ vectors)",
+      "novelty": "existant",
+      "cpu_optimized": true
+    },
+    {
+      "name": "CPU Embedder",
+      "path": "memory/embeddings/cpu_embedder.py",
+      "description": "Optimized CPU embedding pipeline with batching, caching, and sentence-transformers backend",
+      "novelty": "existant adapté",
+      "cpu_optimized": true
+    },
+    {
+      "name": "Consensus Voting Engine",
+      "path": "consensus/voting.py",
+      "description": "Multi-strategy voting: majority, confidence-weighted, semantic clustering, Borda count",
+      "novelty": "combinaison inédite",
+      "cpu_optimized": true,
+      "strategies": ["majority_vote", "confidence_weighted", "semantic_cluster", "borda_count"]
+    },
+    {
+      "name": "LangGraph Workflow",
+      "path": "orchestration/langgraph_workflow.py",
+      "description": "Full LangGraph stateful workflow DAG: decompose → parallel agents → consensus → validation → retry loop",
+      "novelty": "combinaison inédite",
+      "cpu_optimized": true
+    },
+    {
+      "name": "Web Research Skill",
+      "path": "skills/web_research.py",
+      "description": "Multi-source web research with optional CPU LLM summarization",
+      "novelty": "existant",
+      "cpu_optimized": true
+    },
+    {
+      "name": "Code Execution Skill",
+      "path": "skills/code_execution.py",
+      "description": "Code generation with CPU GGUF model + safe sandbox execution",
+      "novelty": "existant",
+      "cpu_optimized": true
+    }
+  ],
+
+  "infrastructure": {
+    "docker": {
+      "base_image": "infrastructure/docker/Dockerfile.base",
+      "godmod_image": "infrastructure/docker/Dockerfile.godmod",
+      "training_image": "infrastructure/docker/Dockerfile.training",
+      "compose": "infrastructure/docker/docker-compose.yml"
+    },
+    "kubernetes": {
+      "namespace": "infrastructure/k8s/namespace.yaml",
+      "godmod": "infrastructure/k8s/godmod-deployment.yaml",
+      "chromadb": "infrastructure/k8s/chromadb-deployment.yaml"
+    },
+    "terraform": "infrastructure/terraform/main.tf",
+    "ci_cd": ".github/workflows/ci.yml"
+  },
+
+  "cpu_optimization_techniques": [
+    {"technique": "GGUF INT4 quantization", "speedup": "4-8x memory reduction", "framework": "llama.cpp"},
+    {"technique": "ONNX Runtime INT8", "speedup": "2-4x speedup", "framework": "onnxruntime"},
+    {"technique": "Intel MKL-DNN", "speedup": "2-5x on Intel", "framework": "PyTorch + IPEX"},
+    {"technique": "Async parallel agents", "speedup": "N-agent parallelism", "framework": "asyncio"},
+    {"technique": "LRU expert caching", "speedup": "RAM reduction for MoE", "framework": "custom"},
+    {"technique": "IVF-PQ FAISS", "speedup": "8x RAM vs flat index", "framework": "faiss-cpu"},
+    {"technique": "Knowledge distillation", "speedup": "10-50x smaller models", "framework": "PyTorch"},
+    {"technique": "QLoRA CPU fine-tune", "speedup": "Training on 8GB RAM", "framework": "PEFT"},
+    {"technique": "NUMA-aware threading", "speedup": "1.5-3x multi-socket", "framework": "OpenMP"},
+    {"technique": "Speculative decoding", "speedup": "2-3x inference", "framework": "custom"}
+  ],
+
+  "model_catalog": {
+    "total_count": 19,
+    "categories": {
+      "llm": ["llama3.1-8b-q4", "llama3.1-8b-q8", "mistral-7b-q4", "mistral-nemo-12b-q4", "phi3-mini-q4", "phi3-medium-q4", "gemma2-2b-q4", "gemma2-9b-q4", "tinyllama-1.1b-q4", "qwen2.5-7b-q4"],
+      "code": ["deepseek-coder-6.7b-q4", "starcoder2-3b-q4"],
+      "embedding": ["all-minilm-l6", "bge-small-en", "bge-large-en"],
+      "classification": ["distilbert-base", "nli-distilroberta", "bge-reranker-base"],
+      "speech": ["whisper-tiny", "whisper-base"]
+    }
+  },
+
+  "sources": {
+    "github": [
+      "https://github.com/ggerganov/llama.cpp",
+      "https://github.com/Significant-Gravitas/AutoGPT",
+      "https://github.com/TransformerOptimus/SuperAGI",
+      "https://github.com/langchain-ai/langchain",
+      "https://github.com/langchain-ai/langgraph",
+      "https://github.com/microsoft/DeepSpeed",
+      "https://github.com/microsoft/onnxruntime",
+      "https://github.com/intel/intel-extension-for-pytorch",
+      "https://github.com/chroma-core/chroma",
+      "https://github.com/facebookresearch/faiss",
+      "https://github.com/huggingface/transformers",
+      "https://github.com/huggingface/peft",
+      "https://github.com/UKPLab/sentence-transformers",
+      "https://github.com/FlagOpen/FlagEmbedding",
+      "https://github.com/openvinotoolkit/openvino",
+      "https://github.com/cpacker/MemGPT"
+    ],
+    "papers": [
+      {"title": "QLoRA: Efficient Finetuning of Quantized LLMs", "authors": "Dettmers et al.", "year": 2023, "arxiv": "2305.14314"},
+      {"title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers", "authors": "Dettmers et al.", "year": 2022, "arxiv": "2208.07339"},
+      {"title": "Mixtral of Experts", "authors": "Jiang et al.", "year": 2024, "arxiv": "2401.04088"},
+      {"title": "ReAct: Synergizing Reasoning and Acting in LLMs", "authors": "Yao et al.", "year": 2022, "arxiv": "2210.03629"},
+      {"title": "Constitutional AI", "authors": "Bai et al.", "year": 2022, "arxiv": "2212.08073"},
+      {"title": "Self-Consistency Improves Chain of Thought Reasoning", "authors": "Wang et al.", "year": 2022, "arxiv": "2203.11171"},
+      {"title": "Mixture of Agents", "authors": "Wang et al.", "year": 2024, "arxiv": "2406.04692"},
+      {"title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models", "authors": "Rajbhandari et al.", "year": 2020, "arxiv": "1910.02054"},
+      {"title": "Distilling the Knowledge in a Neural Network", "authors": "Hinton et al.", "year": 2015, "arxiv": "1503.02531"},
+      {"title": "FAISS: A Library for Efficient Similarity Search", "authors": "Johnson et al.", "year": 2017, "arxiv": "1702.08734"},
+      {"title": "Neural Architecture Search with Reinforcement Learning", "authors": "Zoph & Le", "year": 2017, "arxiv": "1611.01578"}
+    ]
+  }
+}

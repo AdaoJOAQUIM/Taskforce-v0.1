@@ -1,0 +1,21 @@
+# ─── GodMod Orchestrator Image ────────────────────────────────────────────────
+FROM taskforce-base:latest
+
+LABEL description="GodMod — Top-level Multi-Agent Orchestrator"
+
+COPY agents/godmod/ agents/godmod/
+COPY agents/elder_pinius/ agents/elder_pinius/
+COPY orchestration/ orchestration/
+COPY consensus/ consensus/
+COPY models/ models/
+
+EXPOSE 8000
+
+ENV GODMOD_LOG_LEVEL=INFO
+ENV GODMOD_MAX_AGENTS=32
+ENV GODMOD_CONSENSUS_THRESHOLD=0.7
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+CMD ["python", "-m", "agents.godmod.main", "--serve"]
